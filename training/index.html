@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Plantworks">
 <meta property="og:url" content="https://plantworks.ai/training/">
+<meta property="og:image" content="https://plantworks.ai/og-plantworks.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="Is the limit real? Zero Loss Analysis training">
 <meta property="og:description" content="Teach your continuous improvement team to test the limits nobody has questioned, and recover the capacity your plant has already paid for.">
 <meta name="twitter:card" content="summary">
@@ -1217,7 +1219,13 @@
 
   .footer-links {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: flex-end;
+    max-width: 100%;
+  }
+  @media (max-width: 760px) {
+    .footer-links { justify-content: flex-start; }
   }
 
   .footer-links a {
@@ -1492,6 +1500,7 @@
     </a>
     <div class="nav-links">
       <a href="#method">Method</a>
+      <a href="/herbie/">The book</a>
       <a href="#check">Self-check</a>
       <a href="#cta" class="nav-cta">Get in touch</a>
     </div>
@@ -1769,6 +1778,13 @@
       <div class="footer-meta">
         <p>© 2026 Plantworks · plantworks.ai</p>
         <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/#approach">Method</a>
+          <a href="/training/">Training</a>
+          <a href="/herbie/">The book</a>
+          <a href="/herbie/guide/">Practical guide</a>
+          <a href="/white-paper/">Hidden Factory paper</a>
+          <a href="/attribution-layer/">Attribution layer paper</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms</a>
         </div>

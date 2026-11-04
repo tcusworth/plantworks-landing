@@ -309,13 +309,15 @@
   .footer-content .logo { font-size: 18px; }
   .footer-meta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
   .footer-meta p { font-size: 13px; color: var(--ink-muted); }
-  .footer-links { display: flex; gap: 18px; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; max-width: 100%;}
   .footer-links a { font-size: 13px; color: var(--ink-muted); text-decoration: none; transition: color 0.2s; }
   .footer-links a:hover { color: var(--ink-soft); }
 
   @media (max-width: 600px) {
     .guide-cta { padding: 28px; }
   }
+
+@media (max-width:760px){ .footer-links { justify-content: flex-start !important; } }
 </style>
 </head>
 <body>
@@ -330,7 +332,9 @@
       <span class="logo">Plant<span>works</span></span>
     </a>
     <div class="nav-links">
-      <a href="/herbie/">Where&rsquo;s Your Herbie?</a>
+      <a href="/#approach">Method</a>
+      <a href="/training/">Training</a>
+      <a href="/herbie/">The book</a>
       <a href="/#cta" class="nav-cta">Get in touch</a>
     </div>
   </nav>
@@ -448,6 +452,13 @@
       <div class="footer-meta">
         <p>&copy; 2026 Plantworks &middot; plantworks.ai</p>
         <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/#approach">Method</a>
+          <a href="/training/">Training</a>
+          <a href="/herbie/">The book</a>
+          <a href="/herbie/guide/">Practical guide</a>
+          <a href="/white-paper/">Hidden Factory paper</a>
+          <a href="/attribution-layer/">Attribution layer paper</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms</a>
         </div>

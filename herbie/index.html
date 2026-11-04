@@ -1237,7 +1237,13 @@
 
   .footer-links {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: flex-end;
+    max-width: 100%;
+  }
+  @media (max-width: 760px) {
+    .footer-links { justify-content: flex-start; }
   }
 
   .footer-links a {
@@ -1414,9 +1420,10 @@
       <span class="logo">Plant<span>works</span></span>
     </a>
     <div class="nav-links">
-      <a href="#approach">Approach</a>
-      <a href="#engage">Engage</a>
-      <a href="#cta" class="nav-cta">Get in touch</a>
+      <a href="/#approach">Method</a>
+      <a href="/training/">Training</a>
+      <a href="/herbie/">The book</a>
+      <a href="/#cta" class="nav-cta">Get in touch</a>
     </div>
   </nav>
 
@@ -1442,7 +1449,7 @@
 
     <div class="herbie-signup">
       <h3>Or follow the lessons first</h3>
-      <p>One lesson from the book every weekday, starting Monday 24 August. Put your email below and they arrive in your inbox as well as on LinkedIn.</p>
+      <p>One lesson from the book every weekday. Put your email below and they arrive in your inbox as well as on LinkedIn.</p>
       <form name="herbie-list" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="herbie-list" />
         <p class="hidden-field"><label>Don&rsquo;t fill this out: <input name="bot-field" /></label></p>
@@ -1487,6 +1494,13 @@
       <div class="footer-meta">
         <p>© 2026 Plantworks · plantworks.ai</p>
         <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/#approach">Method</a>
+          <a href="/training/">Training</a>
+          <a href="/herbie/">The book</a>
+          <a href="/herbie/guide/">Practical guide</a>
+          <a href="/white-paper/">Hidden Factory paper</a>
+          <a href="/attribution-layer/">Attribution layer paper</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms</a>
         </div>

@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>Plantworks — Practical AI adoption for manufacturing leaders</title>
+<title>Plantworks — Zero Loss Analysis for discrete manufacturing</title>
+<meta name="description" content="A methodology practice for discrete manufacturing. Find the one station that sets your plant's rate, measure what it is costing, and recover it before spending on capacity.">
+<link rel="canonical" href="https://plantworks.ai/">
+<meta property="og:title" content="Plantworks — Zero Loss Analysis for discrete manufacturing">
+<meta property="og:description" content="Most plants run their binding constraint well below what it can already sustain, and improve everywhere else.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plantworks.ai/">
+<meta property="og:image" content="https://plantworks.ai/og-plantworks.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/plantworks-favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -859,6 +867,16 @@
 
   .tier.featured .tier-price { color: var(--bg); }
 
+  .tier-price-unit {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 0.42em;
+    font-weight: 400;
+    color: var(--ink-muted);
+    letter-spacing: 0;
+    margin-left: 2px;
+    vertical-align: baseline;
+  }
+  .tier.featured .tier-price-unit { color: #5a5040; }
   .tier-price-note {
     font-size: 13px;
     color: var(--ink-muted);
@@ -1209,7 +1227,13 @@
 
   .footer-links {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    justify-content: flex-end;
+    max-width: 100%;
+  }
+  @media (max-width: 760px) {
+    .footer-links { justify-content: flex-start; }
   }
 
   .footer-links a {
@@ -1359,41 +1383,42 @@
       <span class="logo">Plant<span>works</span></span>
     </a>
     <div class="nav-links">
-      <a href="#approach">Approach</a>
-      <a href="#engage">Engage</a>
+      <a href="#approach">Method</a>
+      <a href="/training/">Training</a>
+      <a href="/herbie/">The book</a>
       <a href="#cta" class="nav-cta">Get in touch</a>
     </div>
   </nav>
 
   <!-- HERO -->
   <section class="hero">
-    <div class="eyebrow">An advisory practice for manufacturing leaders</div>
-    <h1>Practical AI adoption, grounded in how <em>manufacturing actually works.</em></h1>
-    <p class="hero-sub">Most manufacturers are stuck between ignoring AI and chasing it through fragmented experiments that never produce operational value. We help leadership teams identify where AI creates real value, assess organizational readiness, and build a credible roadmap.</p>
+    <div class="eyebrow">A methodology practice for discrete manufacturing</div>
+    <h1>The growth you are being asked for is <em>already inside the fence.</em></h1>
+    <p class="hero-sub">Most plants run the one station that sets their rate well below what it can already sustain, and spend their improvement effort everywhere else. Plantworks finds that station, measures what the gap is costing, and recovers it before anyone writes a capital request.</p>
     <div class="hero-actions">
       <a href="#cta" class="btn-primary">
         Get in touch
         <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h14m0 0L10 1m5 5l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
       </a>
-      <a href="#approach" class="btn-text">See the approach</a>
+      <a href="#approach" class="btn-text">See the method</a>
     </div>
 
     <div class="hero-meta">
       <div class="meta-item">
-        <div class="meta-label">Format</div>
-        <div class="meta-value">Workshops &amp; advisory</div>
+        <div class="meta-label">Method</div>
+        <div class="meta-value">Zero Loss Analysis</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Audience</div>
-        <div class="meta-value">Operations leaders</div>
+        <div class="meta-value">CI &amp; operations teams</div>
       </div>
       <div class="meta-item">
-        <div class="meta-label">Duration</div>
-        <div class="meta-value">½ day → 90 days</div>
+        <div class="meta-label">Sectors</div>
+        <div class="meta-value">F&amp;B, CPG, packaging</div>
       </div>
       <div class="meta-item">
         <div class="meta-label">Outcome</div>
-        <div class="meta-value">Roadmap &amp; pilots</div>
+        <div class="meta-value">Recovered throughput</div>
       </div>
     </div>
   </section>
@@ -1404,21 +1429,21 @@
   <div class="container">
     <div class="section-header">
       <div class="section-num">01 / The problem</div>
-      <h2>Generic AI training won't bridge the gap between <em>experimentation and operational value.</em></h2>
+      <h2>Most improvement programmes optimise where the pain is loudest, <em>not where the constraint actually is.</em></h2>
     </div>
 
     <div class="problem-grid">
       <div class="problem-text">
-        <p>Manufacturing leaders are under pressure to adopt AI — but the available options aren't working. Vendor pilots stay disconnected from real plant operations. Prompt-engineering workshops produce enthusiasm without execution. Internal experiments fragment across departments without governance or strategy.</p>
-        <p><strong>Meanwhile, the opportunities that matter — engineering throughput, knowledge retention, maintenance support, proposal velocity — go unaddressed.</strong></p>
-        <p>The organizations getting AI right aren't deploying tools. They're redesigning how knowledge and decisions move through their operations. That requires a different kind of engagement.</p>
+        <p>A packaging line runs at 78 percent of its rated speed. The OEE board shows 82 percent, which hits target, so nobody raises it. That same week the business asks for 15 percent more cases and hears that the plant is at capacity. Both statements are true, which is what makes the pattern so hard to see.</p>
+        <p><strong>Kaizen events on a station that already had idle time. Six Sigma on a defect that was never the limit. A warehouse reorganisation that made the plant look dramatically better and shipped exactly the same volume.</strong></p>
+        <p>Different methods, same mistake. The methods were not defective. The targeting was. Improvement applied anywhere other than the binding constraint produces no plant-level gain, by definition, and most measurement systems are built to hide which station that is.</p>
       </div>
       <ul class="stuck-list">
-        <li><div class="num">01</div><div class="text">Fragmented experimentation across departments</div></li>
-        <li><div class="num">02</div><div class="text">Shadow AI usage without governance</div></li>
-        <li><div class="num">03</div><div class="text">Operational knowledge walking out the door</div></li>
-        <li><div class="num">04</div><div class="text">Engineering teams buried in information overload</div></li>
-        <li><div class="num">05</div><div class="text">No clear ROI thesis or executive alignment</div></li>
+        <li><div class="num">01</div><div class="text">The constraint moves with product mix and nobody recomputes it</div></li>
+        <li><div class="num">02</div><div class="text">Slow running that appears in no downtime log and no quality log</div></li>
+        <li><div class="num">03</div><div class="text">A standard rate that absorbed the losses present when it was set</div></li>
+        <li><div class="num">04</div><div class="text">Capital approved before exploitation was ever attempted</div></li>
+        <li><div class="num">05</div><div class="text">Savings that show on the scorecard and vanish on the P&amp;L</div></li>
       </ul>
     </div>
   </div>
@@ -1430,21 +1455,21 @@
     <div class="diff-content">
       <div class="diff-text">
         <span class="section-num">02 / Why this is different</span>
-        <h2>This isn't an AI workshop adapted for manufacturing. It's a <em>manufacturing transformation framework</em> that happens to be about AI.</h2>
-        <p>Most AI advisors come from software, consulting, or research. They speak the language of models and prompts, not control systems, speed curves, and shift handovers.</p>
-        <p>Plantworks is built by the former CEO of Hagen &amp; Company and the author of <em>Zero to Hero,</em> the Deloitte methodology paper that introduced <em>Zero Loss Analysis</em> to their global Process &amp; Industrial Products practice in 2009. The work draws on the constraint-analysis tradition established by Goldratt's Theory of Constraints, refined across forty years of plant practice in industrial automation, CPG, food and beverage, and process manufacturing. The advisory practice is the AI-era delivery vehicle for a body of work that has been compounding for decades.</p>
-        <p><strong>The result is an engagement that speaks both languages — and prioritizes operational credibility over AI theater.</strong></p>
+        <h2>This is not a continuous improvement programme with a new name. It is a <em>method for deciding where to act</em>, and a way to prove what it produced.</h2>
+        <p>Lean and Six Sigma work on whatever they are pointed at. The question nobody asks is what evidence named the station your last three projects landed on. In most plants it is the loudest one rather than the binding one.</p>
+        <p>Plantworks is built by the former CEO of Hagen &amp; Company and the author of <em>Zero to Hero</em>, the Deloitte working paper that introduced <em>Zero Loss Analysis</em> to the firm's global Strategy &amp; Operations practice in 2009 and was later republished in the Operational Excellence Society Body of Knowledge. The work draws on the constraint tradition established by Goldratt's Theory of Constraints, refined across forty-seven years of plant practice in food and beverage, CPG, packaging and assembly.</p>
+        <p><strong>The result is a number you can take to finance: measured against what the plant can physically do, not against a standard somebody set years ago.</strong></p>
       </div>
       <div class="credentials">
         <div class="cred-label">Practice lead</div>
         <div class="cred-name">Trevor Cusworth</div>
-        <p class="cred-bio">Forty years in industrial automation, process control, and operational transformation. Former CEO of Hagen &amp; Company. Author of Zero to Hero (Deloitte, 2009) and a forthcoming book on Open Process Automation.</p>
+        <p class="cred-bio">Forty-seven years in manufacturing operations, principally food and beverage, CPG, packaging and assembly. Former CEO of Hagen &amp; Company. Author of <em>Zero to Hero</em> (Deloitte, 2009) and <em>Where's Your Herbie?</em> (2026).</p>
         <ul class="cred-list">
           <li><span>Schneider Electric</span><span>Automation</span></li>
           <li><span>Invensys</span><span>Business performance</span></li>
           <li><span>Hagen &amp; Company</span><span>CEO · Zero Loss Analysis</span></li>
-          <li><span>Deloitte</span><span>Strategy &amp; operations</span></li>
-          <li><span>CSI Automation</span><span>OPA / O-PAS</span></li>
+          <li><span>Deloitte</span><span>Director · Strategy &amp; Operations</span></li>
+          <li><span>Plantworks</span><span>Founder</span></li>
         </ul>
       </div>
     </div>
@@ -1455,36 +1480,36 @@
 <section class="pillars">
   <div class="container">
     <div class="section-header">
-      <div class="section-num">03 / Focus areas</div>
-      <h2>Five operational domains where AI creates <em>measurable value</em> — beginning with the one that pays for everything else.</h2>
+      <div class="section-num">03 / The method</div>
+      <h2>Five steps, in this order. <em>Most plants reverse them</em> and call it strategy.</h2>
     </div>
 
     <div class="pillar-grid five">
       <div class="pillar lead">
-        <div class="pillar-num">/ 01 · Lead practice</div>
-        <h3>Zero Loss Analysis</h3>
-        <p class="pillar-eyebrow">Rooted in Goldratt's Theory of Constraints. Refined at Hagen &amp; Company. Published in <em>Zero to Hero</em> (Deloitte, 2009). Extended for the AI era.</p>
-        <p>Find the binding constraint in your line — including how it shifts by SKU. Apply control factor analysis to identify what's actually limiting it, replacing brainstorming with measurement. Convert recovered capacity into incremental revenue or cost savings, depending on whether you're production- or demand-constrained. Rebase the plant accounting system so the gains are visible to finance — because constraints move faster than standard costs do, and the work doesn't stick until both are aligned.</p>
+        <div class="pillar-num">/ 01 · Where it starts</div>
+        <h3>Find the binding constraint, and keep finding it</h3>
+        <p class="pillar-eyebrow">Rooted in Goldratt's Theory of Constraints. Refined at Hagen &amp; Company. Published in <em>Zero to Hero</em> (Deloitte, 2009).</p>
+        <p>Every operation has exactly one station setting its rate at any given moment, and in a plant running several products it is not the same station every week. Each product runs at a different rate through each asset, so the binding station follows the mix. A one-off constraint study finds one of them and is wrong for the rest of the quarter. The station everyone complains about is frequently not the constraint at all: a line running at sixty to eighty percent utilisation can be the thing capping the plant, because its effective capacity is degraded by losses the measurement system never surfaces.</p>
       </div>
       <div class="pillar">
         <div class="pillar-num">/ 02</div>
-        <h3>Engineering workflows &amp; knowledge retrieval</h3>
-        <p>Reduce the hours engineers spend searching specs, drawings, standards, and historical project data. Put institutional engineering knowledge at their fingertips.</p>
+        <h3>Establish Full Potential</h3>
+        <p>What the operation would produce if the constraint ran at its maximum demonstrated sustained capability, with no downtime, no slow running and no waste. Referenced to observed physical capability, not to a standard rate somebody negotiated.</p>
       </div>
       <div class="pillar">
         <div class="pillar-num">/ 03</div>
-        <h3>Maintenance &amp; troubleshooting support</h3>
-        <p>Capture institutional knowledge before it walks out the door. Put diagnostic guidance, historical fixes, and equipment context in front of technicians at the moment they need it.</p>
+        <h3>Decompose the loss</h3>
+        <p>Variance tree analysis breaks the gap into downtime, slow running and waste, ranked by magnitude and tested against historian data rather than generated in a workshop. Slow running is usually the largest, and appears in neither the downtime log nor the quality log.</p>
       </div>
       <div class="pillar">
         <div class="pillar-num">/ 04</div>
-        <h3>Proposal &amp; sales engineering automation</h3>
-        <p>Compress proposal cycles, improve technical accuracy, and free senior engineers from repetitive scoping and documentation work that doesn't require their judgment.</p>
+        <h3>Exploit before you elevate</h3>
+        <p>Recover the capacity the constraint already has before buying more. Move the maintenance window, tighten the changeover, staff the break so the machine never stops, and make the rest of the line bend around it. Capital comes after operational discipline, not before it.</p>
       </div>
       <div class="pillar">
         <div class="pillar-num">/ 05</div>
-        <h3>Operational knowledge management</h3>
-        <p>Make the organization's collective expertise searchable, current, and governable — so it survives turnover, scales across sites, and informs daily decisions.</p>
+        <h3>Rebase so the gain survives</h3>
+        <p>Update standard costs, capacity assumptions and accounting models so recovered capacity is permanently visible in the P&amp;L. Without this step the gains evaporate within two quarters and nobody can say where they went.</p>
       </div>
     </div>
   </div>
@@ -1529,22 +1554,42 @@
       <a href="https://opexsociety.org/body-of-knowledge/from-zero-to-hero/" target="_blank" rel="noopener" class="pub-item">
         <div class="pub-meta">
           <span class="pub-date">2009</span>
-          <span class="pub-venue">Deloitte · Process &amp; Industrial Products</span>
+          <span class="pub-venue">Deloitte · Strategy &amp; Operations</span>
         </div>
         <h3 class="pub-title">Zero to Hero</h3>
-        <p class="pub-desc">The methodology paper that introduced Zero Loss Analysis to Deloitte's global Process &amp; Industrial Products practice. Authored by Trevor Cusworth as Director, drawing on the methodology refined during his tenure as CEO of Hagen &amp; Company. Establishes the gap between reported efficiency and true potential, the failure modes of cost accounting and benchmarking, and the four-step methodology — illustrated with case examples from CPG, food &amp; beverage, and brewing operations. Republished in the Operational Excellence Society Body of Knowledge.</p>
+        <p class="pub-desc">The working paper that introduced Zero Loss Analysis to Deloitte's global Strategy &amp; Operations practice. Authored by Trevor Cusworth as Director, drawing on the methodology refined during his tenure as CEO of Hagen &amp; Company. Establishes the gap between reported efficiency and true potential, the failure modes of cost accounting and benchmarking, and the four-step methodology — illustrated with case examples from CPG, food &amp; beverage, and brewing operations. Republished in the Operational Excellence Society Body of Knowledge.</p>
         <span class="pub-link">Read on opexsociety.org →</span>
       </a>
 
-      <div class="pub-item static">
+      <a href="/herbie/" class="pub-item">
         <div class="pub-meta">
-          <span class="pub-date">In progress</span>
-          <span class="pub-venue">Manuscript · 2026</span>
+          <span class="pub-date">2026</span>
+          <span class="pub-venue">Book · First edition</span>
         </div>
-        <h3 class="pub-title">Open Process Automation: Architecture, Execution, and Transformation</h3>
-        <p class="pub-desc">Book-length treatment of OPA and the O-PAS standards, written for executives and engineering leaders navigating the move away from proprietary DCS architectures. Drafted manuscript with five appendices covering strategy, technology, and execution.</p>
-        <span class="pub-link static">Forthcoming</span>
-      </div>
+        <h3 class="pub-title">Where&rsquo;s Your Herbie?</h3>
+        <p class="pub-desc">A Theory of Constraints book for discrete manufacturing operations, written for the people who run food and beverage and CPG plants rather than for a seminar room. Herbie is Goldratt&rsquo;s slowest hiker. Every plant has one, and most plants are improving somewhere else. Covers finding the station that sets the plant&rsquo;s rate, getting everything out of it before spending a penny on capacity, and holding the gains once they arrive.</p>
+        <span class="pub-link">About the book &rarr;</span>
+      </a>
+
+      <a href="/white-paper/" class="pub-item">
+        <div class="pub-meta">
+          <span class="pub-date">2026</span>
+          <span class="pub-venue">White paper &middot; 17 pages</span>
+        </div>
+        <h3 class="pub-title">The Hidden Factory</h3>
+        <p class="pub-desc">Why accepted limits get locked in by standards, costing, OEE and budgets, and how Variance Tree Analysis replaces brainstorming with systematic elimination. Written for continuous improvement teams. Includes a brewery case where a &ldquo;physical limit&rdquo; on the filler turned out to be an undersized fill tube.</p>
+        <span class="pub-link">Get the paper &rarr;</span>
+      </a>
+
+      <a href="/attribution-layer/" class="pub-item">
+        <div class="pub-meta">
+          <span class="pub-date">2026</span>
+          <span class="pub-venue">White paper &middot; 11 pages</span>
+        </div>
+        <h3 class="pub-title">Converting contextualized data into measurable throughput</h3>
+        <p class="pub-desc">What sits between a conformant manufacturing data layer and a production gain, and why the decision about which asset to act on is the part no architecture supplies. An independent proposal for pairing Zero Loss Analysis with open interoperability standards.</p>
+        <span class="pub-link">Read the paper &rarr;</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1567,7 +1612,7 @@
         <ul class="tier-includes">
           <li>Pre-call discovery</li>
           <li>Half-day working session</li>
-          <li>Operational AI Opportunity Map</li>
+          <li>Constraint opportunity map</li>
           <li>Recommended next steps</li>
         </ul>
         <a href="#cta" class="tier-cta">Start here →</a>
@@ -1583,8 +1628,8 @@
         <ul class="tier-includes">
           <li>Pre-workshop discovery &amp; readiness assessment</li>
           <li>Full-day working session with leadership</li>
-          <li>Manufacturing AI Readiness Assessment</li>
-          <li>90-Day Operational AI Roadmap</li>
+          <li>Full Potential baseline for one line</li>
+          <li>90-day recovery plan, ranked by magnitude</li>
           <li>Governance recommendations</li>
           <li>Executive strategy deck</li>
         </ul>
@@ -1594,7 +1639,7 @@
       <div class="tier">
         <div class="tier-name">Tier 03 — Retainer</div>
         <h3>Plantworks Advisory</h3>
-        <div class="tier-price">From $5,000<span style="font-size:18px;color:var(--ink-muted);">/mo</span></div>
+        <div class="tier-price">From $5,000<span class="tier-price-unit">/mo</span></div>
         <div class="tier-price-note">Ongoing implementation support</div>
         <p class="tier-desc">For organizations executing on their roadmap and seeking ongoing strategic guidance.</p>
         <ul class="tier-includes">
@@ -1615,30 +1660,29 @@
   <div class="container">
     <div class="section-header">
       <div class="section-num">07 / Who this is for</div>
-      <h2>Built for <em>operations-led organizations</em> ready to make AI an operational capability — not a science experiment.</h2>
+      <h2>Built for the people who <em>own the number</em>, and have to deliver it with the plant they already have.</h2>
     </div>
 
     <div class="audience-grid">
       <div class="aud-block">
         <h3>Industries</h3>
         <ul class="aud-list">
-          <li>Discrete &amp; process manufacturers</li>
           <li>Food &amp; beverage operations</li>
-          <li>CPG &amp; packaging</li>
-          <li>Life sciences manufacturing</li>
-          <li>Industrial system integrators</li>
-          <li>Automation vendors</li>
+          <li>Consumer packaged goods</li>
+          <li>Packaging &amp; assembly</li>
+          <li>Discrete manufacturing</li>
+          <li>Hybrid &amp; continuous operations</li>
         </ul>
       </div>
       <div class="aud-block">
         <h3>Roles</h3>
         <ul class="aud-list">
-          <li>CEOs &amp; COOs</li>
-          <li>VP Operations &amp; VP Engineering</li>
-          <li>Plant Managers</li>
-          <li>CIOs &amp; CTOs</li>
-          <li>Digital transformation leaders</li>
+          <li>Plant managers</li>
+          <li>Operations directors</li>
+          <li>VP Operations &amp; COOs</li>
+          <li>Continuous improvement leads</li>
           <li>Operational excellence teams</li>
+          <li>Plant engineers</li>
         </ul>
       </div>
     </div>
@@ -1714,7 +1758,7 @@
 
       <div class="field">
         <label for="message">What are you trying to figure out?</label>
-        <textarea id="message" name="message" rows="4" placeholder="A few sentences about what's prompting the conversation. Where AI fits in, what your team is wrestling with, what a good outcome looks like."></textarea>
+        <textarea id="message" name="message" rows="4" placeholder="A few sentences about what's prompting the conversation. What the plant is being asked for, where you think the limit is, and what a good outcome looks like."></textarea>
       </div>
 
       <button type="submit" class="btn-primary form-submit">
@@ -1759,6 +1803,13 @@
       <div class="footer-meta">
         <p>© 2026 Plantworks · plantworks.ai</p>
         <div class="footer-links">
+          <a href="/">Home</a>
+          <a href="/#approach">Method</a>
+          <a href="/training/">Training</a>
+          <a href="/herbie/">The book</a>
+          <a href="/herbie/guide/">Practical guide</a>
+          <a href="/white-paper/">Hidden Factory paper</a>
+          <a href="/attribution-layer/">Attribution layer paper</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms</a>
         </div>
