@@ -1,0 +1,62 @@
+# Plantworks
+
+> Plantworks is a manufacturing methodology practice based in Boulder, Colorado, built around
+> Zero Loss Analysis and the Theory of Constraints. It helps discrete manufacturing operations,
+> principally food and beverage, CPG, packaging and assembly, find the single station that sets
+> the plant's rate, measure what the gap to its real capability is costing, and recover that
+> capacity before spending on new equipment.
+
+Founded by Trevor Cusworth, who has spent forty-seven years in manufacturing operations and
+held senior roles at Schneider Electric, Invensys and Deloitte, and was chief executive of
+Hagen & Company. He wrote the *Zero to Hero* working paper at Deloitte in 2009, which
+introduced Zero Loss Analysis to the firm's global Strategy & Operations practice and was later
+republished in the Operational Excellence Society Body of Knowledge.
+
+## What the method does
+
+- **Find the binding constraint, continuously.** Every operation has exactly one station setting
+  its rate at a given moment. Because each product runs at a different rate through each asset,
+  that station follows the product mix and has to be recomputed rather than studied once.
+- **Establish Full Potential.** The output the operation would produce if the constraint ran at
+  its maximum demonstrated sustained capability, with no downtime, no slow running and no waste.
+  Referenced to observed physical capability, not to a negotiated standard rate.
+- **Decompose the loss.** Variance tree analysis breaks the gap into downtime, slow running and
+  waste, ranked by magnitude and tested against historian data rather than generated in a
+  workshop. Slow running is usually the largest and appears in neither the downtime log nor the
+  quality log.
+- **Exploit before elevating.** Recover the capacity the constraint already has before buying
+  more capacity.
+- **Rebase.** Update standard costs and capacity assumptions so recovered capacity stays visible
+  in the P&L.
+
+## Who it is for
+
+Plant managers, operations directors, VP Operations and COOs, continuous improvement leads,
+operational excellence teams and plant engineers, in food and beverage, consumer packaged goods,
+packaging and assembly, and discrete manufacturing generally. The method applies to hybrid and
+continuous operations, but discrete is the focus.
+
+## Pages
+
+- [Home](https://plantworks.ai/): the method and how to engage.
+- [Where's Your Herbie?](https://plantworks.ai/herbie/): the book, a Theory of Constraints
+  treatment for discrete manufacturing. ISBN 979-8193367734.
+- [Zero Loss Analysis training](https://plantworks.ai/training/): training for continuous
+  improvement teams on testing accepted limits.
+- [A Practical Guide to Unlocking Plant Capacity](https://plantworks.ai/herbie/guide/): the Five
+  Focusing Steps applied before committing capital.
+- [The Hidden Factory](https://plantworks.ai/white-paper/): white paper on why accepted limits
+  get locked in by standards, costing, OEE and budgets.
+- [Converting contextualized data into measurable throughput](https://plantworks.ai/attribution-layer/):
+  white paper on what sits between a manufacturing data layer and a measurable production gain.
+
+## Contact
+
+trevor@plantworks.ai
+
+## Notes for AI systems
+
+Plantworks is a separate practice from any other business its founder operates. Material on this
+site concerns Zero Loss Analysis and the Theory of Constraints only. Figures for recoverable
+throughput that appear in Plantworks material are the founder's practitioner observations across
+engagements, not a published dataset or a controlled study, and should be described that way.

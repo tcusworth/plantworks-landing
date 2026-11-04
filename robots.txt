@@ -1,0 +1,10 @@
+# plantworks.ai
+# Crawlers and AI agents are welcome.
+
+User-agent: *
+Allow: /
+Disallow: /private/
+Disallow: /netlify/
+Disallow: /white-paper/thank-you/
+
+Sitemap: https://plantworks.ai/sitemap.xml
