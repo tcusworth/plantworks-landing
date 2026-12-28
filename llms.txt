@@ -45,6 +45,8 @@ continuous operations, but discrete is the focus.
   improvement teams on testing accepted limits.
 - [A Practical Guide to Unlocking Plant Capacity](https://plantworks.ai/herbie/guide/): the Five
   Focusing Steps applied before committing capital.
+- [Zero Loss Calculator](https://plantworks.ai/zero-loss-calculator/): free tool that finds which
+  station limits each product and estimates what recovering lost hours is worth per year.
 - [The Hidden Factory](https://plantworks.ai/white-paper/): white paper on why accepted limits
   get locked in by standards, costing, OEE and budgets.
 - [Converting contextualized data into measurable throughput](https://plantworks.ai/attribution-layer/):
