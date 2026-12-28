@@ -19,6 +19,7 @@ Static site for Plantworks, a Zero Loss Analysis practice for discrete manufactu
 | `assets/site.css` | Shared design system for every page |
 | `assets/site.js` | Menu, Netlify form submission, consent banner |
 | `assets/line.js` | Running production line on the home page |
+| `assets/story.js`, `assets/story.css` | Scroll story of the five steps on the home page; falls back to a plain list |
 | `assets/training.js` | Dial and two-minute check |
 | `assets/archivo.woff2` | Archivo typeface, self-hosted (OFL licence alongside) |
 | `index.html` | Landing page |
