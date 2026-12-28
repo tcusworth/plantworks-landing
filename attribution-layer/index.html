@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>The attribution layer: Zero Loss Analysis and i3X | Plantworks</title>
 <meta name="description" content="A white paper on what sits between a conformant manufacturing data layer and a measurable production gain, and why the decision about which asset to act on is the part no architecture supplies.">
 <link rel="canonical" href="https://plantworks.ai/attribution-layer/">
@@ -14,51 +14,6 @@
 <meta property="og:url" content="https://plantworks.ai/attribution-layer/">
 <meta property="og:image" content="https://plantworks.ai/og-plantworks.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,1,300;9..144,1,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root { --bg:#0e0f11; --bg-card:#181a1e; --ink:#f0ece2; --ink-soft:#b8b3a6; --ink-muted:#6e6a60; --rule:#26282d; --accent:#8aa4c0; --accent-warm:#d4a574; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); color:var(--ink); font-family:'Inter Tight',-apple-system,sans-serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
-  .container { max-width:1100px; width:100%; margin:0 auto; padding:0 max(24px, env(safe-area-inset-left)); }
-  nav { display:flex; align-items:center; justify-content:space-between; padding:28px 0; border-bottom:1px solid var(--rule); }
-  .logo-lockup { display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; }
-  .logo { font-family:'Fraunces',serif; font-size:22px; font-weight:400; letter-spacing:-0.01em; }
-  .logo span { color:var(--accent-warm); }
-  main { flex:1; padding:72px 0 96px; }
-  .grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:start; }
-  @media (max-width:860px) { .grid { grid-template-columns:1fr; gap:40px; } main { padding:48px 0 64px; } }
-  .eyebrow { font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-warm); margin-bottom:20px; }
-  h1 { font-family:'Fraunces',serif; font-weight:300; font-size:clamp(34px,4.6vw,52px); line-height:1.08; letter-spacing:-0.02em; text-wrap:balance; margin-bottom:24px; }
-  h1 em { font-style:italic; color:var(--accent-warm); }
-  .lead { color:var(--ink-soft); font-size:19px; max-width:34em; margin-bottom:28px; }
-  ul.inside { list-style:none; border-top:1px solid var(--rule); max-width:34em; }
-  ul.inside li { padding:14px 0; border-bottom:1px solid var(--rule); color:var(--ink-soft); font-size:16px; }
-  ul.inside li strong { color:var(--ink); font-weight:500; }
-  .byline { margin-top:28px; color:var(--ink-muted); font-size:14px; }
-  .card { background:var(--bg-card); border:1px solid var(--rule); padding:36px; position:sticky; top:32px; }
-  .card h2 { font-family:'Fraunces',serif; font-weight:400; font-size:26px; margin-bottom:6px; }
-  .card p.sub { color:var(--ink-muted); font-size:14px; margin-bottom:24px; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%; background:var(--accent-warm); color:#1a1408; border:0; font:600 16px 'Inter Tight',sans-serif; padding:16px 24px; cursor:pointer; text-decoration:none; transition:background .2s; }
-  .btn:hover { background:#e0b387; }
-  .meta { margin-top:14px; color:var(--ink-muted); font-size:13px; font-family:'JetBrains Mono',monospace; letter-spacing:0.04em; }
-  .card .alt { margin-top:26px; padding-top:22px; border-top:1px solid var(--rule); font-size:14px; color:var(--ink-muted); }
-  .card .alt a { color:var(--accent); }
-  section.argument { margin-top:88px; padding-top:56px; border-top:1px solid var(--rule); max-width:38em; }
-  section.argument h2 { font-family:'Fraunces',serif; font-weight:400; font-size:30px; margin-bottom:28px; letter-spacing:-0.01em; }
-  section.argument h3 { font-family:'Inter Tight',sans-serif; font-size:15px; font-weight:600; color:var(--accent-warm); margin:34px 0 10px; }
-  section.argument p { color:var(--ink-soft); margin-bottom:16px; }
-  section.argument p strong { color:var(--ink); font-weight:500; }
-  .notice { margin-top:56px; max-width:38em; border-left:2px solid var(--ink-muted); padding:4px 0 4px 22px; color:var(--ink-muted); font-size:14.5px; line-height:1.6; }
-  .notice strong { color:var(--ink-soft); font-weight:500; }
-  footer { border-top:1px solid var(--rule); padding:32px 0; color:var(--ink-muted); font-size:14px; }
-  footer .row { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-  footer a { color:var(--ink-muted); text-decoration:none; }
-  footer .footer-links { display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:flex-end; }
-  @media (max-width:760px){ footer .footer-links { justify-content:flex-start; } }
-  footer a:hover { color:var(--ink-soft); }
-</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -85,75 +40,34 @@
  "isAccessibleForFree": true
 }
 </script>
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="container">
-  <nav>
-    <a href="/" class="logo-lockup">
-      <svg width="32" height="32" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="2" y="2" width="40" height="40" stroke="currentColor" stroke-width="1.2" fill="none"/><text x="22" y="29.5" text-anchor="middle" font-family="Fraunces, serif" font-size="19" font-weight="500" fill="currentColor" letter-spacing="-0.5">PW</text></svg>
-      <span class="logo">Plant<span>works</span></span>
-    </a>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="foam">
+<header class="head"><div class="wrap">
+  <a class="brand" href="/"><b aria-hidden="true">PW</b>Plantworks</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="/#approach">Method</a><a href="/training/">Training</a><a href="/herbie/">The book</a><a href="/zero-loss-calculator/">Calculator</a><a class="cta" href="/#cta">Get in touch</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap paper"><div><h1 class="mid">Converting contextualized data into measurable throughput</h1><p class="lead">CESMII’s i3X 1.0 gives manufacturers a vendor-agnostic open API for contextualized plant information. This paper argues that the next hard problem isn’t technical. Between a conformant data layer and a production gain sits a decision about which asset to act on, and nothing in the architecture supplies it.</p><ul class="rows"><li><b>The attribution gap</b>A conformance test proves compliance. A portability test proves an application moves. Neither produces the number a plant’s finance function recognizes as a result.</li><li><b>Why better data alone does not produce throughput</b>Contextualized data about a non-constraint is precise, well-modeled information about something that cannot move the plant.</li><li><b>What Zero Loss Analysis supplies</b>A baseline referenced to demonstrated physical capability rather than a negotiated standard, a decomposition tested against historian data, and a conversion into revenue or cost.</li><li><b>Why the method needs the data layer</b>Recomputing the binding constraint each shift as the product mix changes is impractical at scale without something like a common contextualized API.</li><li><b>A proposed pilot</b>Four phases with stated success criteria, including the condition under which the pilot should be judged to have failed and published as such.</li></ul></div>
+<div class="form"><h2 style="font-size:2.25rem">Read the paper</h2><p>No form and no email address. Just the PDF.</p><a class="btn" href="/papers/cesmii-i3x-attribution-layer.pdf">Download the PDF</a><p class="fine">11 pages, 320 KB, November 2026. By Trevor Cusworth, founder of Plantworks and author of the Zero to Hero working paper (Deloitte, 2009).</p><p style="border-top:2px solid var(--ink);padding-top:1.15rem">Looking for the methodology itself? <a href="/white-paper/">The Hidden Factory</a> covers Zero Loss Analysis and Variance Tree Analysis for continuous improvement teams.</p></div></div>
+<section style="background:var(--white)"><div class="wrap"><h2>The argument in brief</h2><div class="brief"><div><h3>Conformance is not an outcome</h3><p>The i3X 1.0 release is rigorous about what it can measure. The conformance suite reports Full 1.0 Compliance, 1.0 Compatible, or Not Compliant. Compliance is a property of software. A manufacturer who has completed a successful portability test still has an unanswered question, and it is the only one their CFO will ask: how many more cases did we ship?</p></div><div><h3>A data layer is not self-directing</h3><p>The performance of a plant is governed by a single binding constraint at any moment, and improvement applied anywhere else produces no plant-level gain. A conformant data layer makes it substantially cheaper to compute OEE consistently at every station. Improving OEE at a station that already has excess capacity produces no additional shipments. <strong>A superior data layer therefore makes it cheaper, faster and more consistent to industrialize a measurement error that is already widespread.</strong> That is not an argument against the architecture. It is an observation about where it stops, which is exactly where it was designed to stop.</p></div><div><h3>What an attribution layer has to do</h3><p>Zero Loss Analysis establishes Full Potential, the output an operation would produce if the binding constraint ran at its maximum demonstrated sustained capability with no downtime, no slow running and no waste. Because that reference is observed rather than negotiated, the resulting efficiency figure cannot be improved without real recovery, which makes it suitable as the baseline in a claim a third party may audit. Variance tree analysis then decomposes the gap into ranked causes tested against historian data rather than generated in a workshop.</p></div><div><h3>The dependency runs both ways</h3><p>Conventional practice treats the bottleneck as a location found once by a study. In discrete operations running multiple products that is wrong often enough to be dangerous, because each product runs at a different rate through each station and the binding station follows the week’s mix. Recomputing it each shift requires asset identity, asset-to-process relationships, product identity, per-product rate capability and attributable loss events, continuously, across every station. Assembled from point-to-point integrations that is a bespoke engineering project at every plant. <strong>A common contextualized API is the first general route to that data shape.</strong></p></div></div>
+<div class="callout" style="margin-top:3.5rem"><p style="max-width:70em"><strong>A note on independence.</strong> This paper is an unsolicited proposal prepared independently by Plantworks. It has not been reviewed, sponsored or endorsed by CESMII, and no relationship between the two organizations exists as of publication. All characterizations of CESMII’s technology are drawn from its own published materials and are cited in the paper. Plantworks is not affiliated with CESMII, the U.S. Department of Energy, or Manufacturing USA.</p></div></div></section>
+</main>
 </div>
-<main><div class="container">
-<div class="grid">
-  <section>
-    <p class="eyebrow">White paper · 11 pages · November 2026</p>
-    <h1>Converting contextualized data into <em>measurable throughput</em></h1>
-    <p class="lead">CESMII's i3X 1.0 gives manufacturers a vendor-agnostic open API for contextualized plant information. This paper argues that the next hard problem is not technical. Between a conformant data layer and a production gain sits a decision about which asset to act on, and nothing in the architecture supplies it.</p>
-    <ul class="inside">
-      <li><strong>The attribution gap.</strong> A conformance test proves compliance. A portability test proves an application moves. Neither produces the number a plant's finance function recognizes as a result.</li>
-      <li><strong>Why better data alone does not produce throughput.</strong> Contextualized data about a non-constraint is precise, well-modeled information about something that cannot move the plant.</li>
-      <li><strong>What Zero Loss Analysis supplies.</strong> A baseline referenced to demonstrated physical capability rather than a negotiated standard, a decomposition tested against historian data, and a conversion into revenue or cost.</li>
-      <li><strong>Why the method needs the data layer.</strong> Recomputing the binding constraint each shift as the product mix changes is impractical at scale without something like a common contextualized API.</li>
-      <li><strong>A proposed pilot.</strong> Four phases with stated success criteria, including the condition under which the pilot should be judged to have failed and published as such.</li>
-    </ul>
-    <p class="byline">By Trevor Cusworth, founder of Plantworks. Forty-seven years in manufacturing operations; author of the <em>Zero to Hero</em> working paper (Deloitte, 2009).</p>
-  </section>
-
-  <aside class="card">
-    <h2>Read the paper</h2>
-    <p class="sub">No form, no email address. Just the PDF.</p>
-    <a class="btn" href="/papers/cesmii-i3x-attribution-layer.pdf">Download the PDF</a>
-    <p class="meta">11 pages · PDF · 320 KB</p>
-    <div class="alt">
-      Looking for the methodology itself? <a href="/white-paper/">The Hidden Factory</a> covers Zero Loss Analysis and Variance Tree Analysis for continuous improvement teams.
-    </div>
-  </aside>
-</div>
-
-<section class="argument">
-  <h2>The argument in brief</h2>
-
-  <h3>Conformance is not an outcome</h3>
-  <p>The i3X 1.0 release is rigorous about what it can measure. The conformance suite reports Full 1.0 Compliance, 1.0 Compatible, or Not Compliant. Compliance is a property of software. A manufacturer who has completed a successful portability test still has an unanswered question, and it is the only one their CFO will ask: how many more cases did we ship?</p>
-
-  <h3>A data layer is not self-directing</h3>
-  <p>The performance of a plant is governed by a single binding constraint at any moment, and improvement applied anywhere else produces no plant-level gain. A conformant data layer makes it substantially cheaper to compute OEE consistently at every station. Improving OEE at a station that already has excess capacity produces no additional shipments. <strong>A superior data layer therefore makes it cheaper, faster and more consistent to industrialize a measurement error that is already widespread.</strong> That is not an argument against the architecture. It is an observation about where it stops, which is exactly where it was designed to stop.</p>
-
-  <h3>What an attribution layer has to do</h3>
-  <p>Zero Loss Analysis establishes Full Potential, the output an operation would produce if the binding constraint ran at its maximum demonstrated sustained capability with no downtime, no slow running and no waste. Because that reference is observed rather than negotiated, the resulting efficiency figure cannot be improved without real recovery, which makes it suitable as the baseline in a claim a third party may audit. Variance tree analysis then decomposes the gap into ranked causes tested against historian data rather than generated in a workshop.</p>
-
-  <h3>The dependency runs both ways</h3>
-  <p>Conventional practice treats the bottleneck as a location found once by a study. In discrete operations running multiple products that is wrong often enough to be dangerous, because each product runs at a different rate through each station and the binding station follows the week's mix. Recomputing it each shift requires asset identity, asset-to-process relationships, product identity, per-product rate capability and attributable loss events, continuously, across every station. Assembled from point-to-point integrations that is a bespoke engineering project at every plant. <strong>A common contextualized API is the first general route to that data shape.</strong></p>
-</section>
-
-<div class="notice">
-  <strong>A note on independence.</strong> This paper is an unsolicited proposal prepared independently by Plantworks. It has not been reviewed, sponsored or endorsed by CESMII, and no relationship between the two organizations exists as of publication. All characterizations of CESMII's technology are drawn from its own published materials and are cited in the paper. Plantworks is not affiliated with CESMII, the U.S. Department of Energy, or Manufacturing USA.
-</div>
-
-</div></main>
-<footer><div class="container"><div class="row"><span>© 2026 Plantworks · plantworks.ai</span><span class="footer-links">
-      <a href="/">Home</a>
-      <a href="/#approach">Method</a>
-      <a href="/training/">Training</a>
-      <a href="/herbie/">The book</a>
-      <a href="/herbie/guide/">Practical guide</a>
-      <a href="/zero-loss-calculator/">Zero Loss Calculator</a>
-      <a href="/white-paper/">Hidden Factory paper</a>
-      <a href="/attribution-layer/">Attribution layer paper</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/terms.html">Terms</a>
-    </span></div></div></footer>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="/"><b aria-hidden="true">PW</b>Plantworks</a><p>Zero Loss Analysis for discrete manufacturing. Boulder, Colorado.</p><p><a href="mailto:trevor@plantworks.ai">trevor@plantworks.ai</a></p></div>
+    <div><h2>Work with us</h2><ul><li><a href="/#approach">Method</a></li><li><a href="/#engage">Ways to engage</a></li><li><a href="/training/">Training</a></li><li><a href="/#cta">Get in touch</a></li></ul></div>
+    <div><h2>Try it</h2><ul><li><a href="/zero-loss-calculator/">Zero Loss Calculator</a></li><li><a href="/training/#check">Two-minute check</a></li><li><a href="/herbie/guide/">Practical guide</a></li></ul></div>
+    <div><h2>Read</h2><ul><li><a href="/herbie/">The book</a></li><li><a href="/white-paper/">Hidden Factory paper</a></li><li><a href="/attribution-layer/">Attribution layer paper</a></li></ul></div>
+  </div>
+  <p class="legal">© 2026 Plantworks. <a href="/privacy.html">Privacy</a> &nbsp; <a href="/terms.html">Terms</a></p>
+</div></footer>
+<script defer src="/assets/site.js"></script>
 </body>
 </html>

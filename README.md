@@ -1,6 +1,6 @@
 # Plantworks Landing Site
 
-Single-page landing site for Plantworks, an executive advisory practice for manufacturing leaders.
+Static site for Plantworks, a Zero Loss Analysis practice for discrete manufacturing.
 
 **Live:** https://plantworks.ai
 
@@ -16,6 +16,11 @@ Single-page landing site for Plantworks, an executive advisory practice for manu
 
 | File | Purpose |
 |------|---------|
+| `assets/site.css` | Shared design system for every page |
+| `assets/site.js` | Menu, Netlify form submission, consent banner |
+| `assets/line.js` | Running production line on the home page |
+| `assets/training.js` | Dial and two-minute check |
+| `assets/archivo.woff2` | Archivo typeface, self-hosted (OFL licence alongside) |
 | `index.html` | Landing page |
 | `privacy.html` | Privacy policy |
 | `terms.html` | Terms of use |
@@ -52,10 +57,10 @@ Honeypot field `bot-field` filters obvious spam.
 
 PostHog is wired in but **dormant by default**. To activate:
 
-1. Open `index.html`
-2. Find the `loadAnalytics()` function in the script block
-3. Uncomment the PostHog snippet
-4. Replace `YOUR_POSTHOG_KEY` with your actual project key
+1. Open `assets/site.js`
+2. Find the `loadAnalytics()` function
+3. Paste PostHog's current snippet there
+4. Call `posthog.init` with your actual project key
 5. Redeploy
 
 The cookie banner only appears for visitors who haven't yet chosen. Their choice is stored in `localStorage` under the key `pw-consent`. Analytics only loads after explicit acceptance.
@@ -72,6 +77,7 @@ Both pages link to each other in the footer. They are **boilerplate appropriate 
 ## Notes
 
 - All copy editable inline in the HTML files
-- Tier prices hard-coded in `index.html` engagement section — search "Tier 0"
-- The hero italic emphasis is `<em>` inside the `<h1>`
+- Tier prices hard-coded in `index.html` engagement section — search "offers"
+- Alert orange (`--alert`) is used for the constraint, hidden capacity, and calls to action on dark panels
+- The header and footer are repeated in each HTML file, so change them in all ten
 - Update the "Effective" / "Last updated" dates on legal pages whenever you make material changes

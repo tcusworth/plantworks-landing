@@ -96,16 +96,16 @@
     try {
       const d = new jspdf.jsPDF({ unit: 'pt', format: 'letter' }), L = 48, R = 564; let y;
       const clean = t => String(t).replace(/[’‘]/g, "'").replace(/[^\x20-\xff]/g, '-');
-      const page = () => { d.setFillColor(245, 240, 227).rect(0, 0, 612, 792, 'F'); y = 60; };
+      const page = () => { d.setFillColor(255, 255, 255).rect(0, 0, 612, 792, 'F'); y = 60; };
       const need = h => { if (y + h > 764) { d.addPage(); page(); } };
-      const put = (t, x, size, o = {}) => { d.setFont(o.serif ? 'times' : 'helvetica', o.b ? 'bold' : 'normal').setFontSize(size).setTextColor(...(o.c || [21, 22, 26])); const a = d.splitTextToSize(clean(t), o.w || R - x); d.text(a, x, y, { align: o.right ? 'right' : 'left', lineHeightFactor: 1.35 }); return a.length * size * 1.35; };
-      const soft = [85, 81, 63];
-      const head = t => { need(70); y += 16; put(t, L, 14, { serif: 1, b: 1 }); y += 8; d.setDrawColor(160, 150, 125).line(L, y, R, y); y += 16; };
+      const put = (t, x, size, o = {}) => { d.setFont('helvetica', o.b ? 'bold' : 'normal').setFontSize(size).setTextColor(...(o.c || [16, 36, 30])); const a = d.splitTextToSize(clean(t), o.w || R - x); d.text(a, x, y, { align: o.right ? 'right' : 'left', lineHeightFactor: 1.35 }); return a.length * size * 1.35; };
+      const soft = [65, 88, 80];
+      const head = t => { need(70); y += 16; put(t, L, 14, { serif: 1, b: 1 }); y += 8; d.setDrawColor(16, 36, 30).line(L, y, R, y); y += 16; };
       const row = (c, xs, ws, o = {}) => { need(30); let h = 0; c.forEach((t, i) => { h = Math.max(h, put(t, xs[i], 9.5, { right: i > 0 && xs[i] > 300, w: ws[i], ...o })); }); y += h + 4; };
-      page(); d.setFillColor(14, 15, 17).rect(0, 0, 612, 58, 'F'); y = 36; put('Plantworks', L, 19, { serif: 1, b: 1, c: [240, 236, 226] }); put('Zero Loss Calculator', R, 10, { right: 1, w: 200, c: [212, 165, 116] });
+      page(); d.setFillColor(16, 36, 30).rect(0, 0, 612, 58, 'F'); y = 36; put('Plantworks', L, 19, { serif: 1, b: 1, c: [255, 255, 255] }); put('Zero Loss Calculator', R, 10, { right: 1, w: 200, c: [185, 212, 197] });
       y = 90; y += put(s.name || 'Your plant', L, 20, { serif: 1, b: 1 });
-      if (s.isSample) y += put('Based on a made-up sample plant, not client data.', L, 9.5, { c: [138, 82, 32] });
-      y += 18; put(short(r.base) + ' a year', L, 26, { serif: 1, b: 1, c: [138, 82, 32] }); y += 18;
+      if (s.isSample) y += put('Based on a made-up sample plant, not client data.', L, 9.5, { c: [165, 50, 11] });
+      y += 18; put(short(r.base) + ' a year', L, 26, { serif: 1, b: 1, c: [165, 50, 11] }); y += 18;
       y += put(`Value of ${num(r.recovered)} recoverable hours. ${headline()}`, L, 10.5) + 4; y += put(stationNote(), L, 10.5);
       head('What the hours are worth'); ledger().forEach(a => row(a, [L, 275, R], [215, 200, 90])); row(['Total', num(r.recovered) + ' hours', usd(r.base)], [L, 275, R], [215, 200, 90], { b: 1 });
       if (r.deferral > 0) y += put(`Separately, deferring the purchase (${s.capexName || "equipment"}) by ${show(s.months)} months is worth about ${usd(r.deferral)} once.`, L, 9.5, { c: soft }) + 4;
@@ -167,7 +167,7 @@
   /* Saved link */
   const isPreview = window.self !== window.top || location.origin === 'null' || location.hostname === 'sites.pplx.app';
   const makeLink = () => location.href.split('#')[0] + '#s=' + ZLA.pack(mode, s, q);
-  function stale() { $('saved').hidden = true; }
+  function stale() { $('saved').hidden = true; try { sessionStorage.setItem('zlc', ZLA.pack(mode, s, q)); } catch (e) { /* storage blocked */ } }
   $('save').onclick = () => { $('link').value = makeLink(); $('linknote').hidden = !isPreview; $('copymsg').textContent = ''; $('saved').hidden = false; $('copy').focus(); };
   $('copy').onclick = async () => {
     let ok = false;
@@ -175,12 +175,17 @@
     $('copymsg').textContent = ok ? 'Link copied.' : 'Your browser blocked copying. The link is selected, so copy it from the box.';
   };
   function load() {
-    const m = location.hash.match(/^#s=(.+)$/); if (!m) return;
+    const m = location.hash.match(/^#s=(.+)$/); if (!m) return restore();
     const d = ZLA.unpack(m[1]);
     if (!d) { $('loadmsg').textContent = 'That saved link is incomplete or damaged. Check that you copied all of it.'; return; }
     s = d.s; q = d.q; previous = null; $('undo').hidden = true; build(); buildQuick(); setMode(d.mode); $('loadmsg').textContent = 'Your saved numbers are loaded.';
   }
-  window.addEventListener('hashchange', load);
+  // Same tab only: bring entries back after a visitor follows a link and returns.
+  function restore() {
+    let d = null; try { d = kept && ZLA.unpack(kept); } catch (e) { /* storage blocked */ }
+    if (d) { s = d.s; q = d.q; build(); buildQuick(); setMode(d.mode); }
+  }
+  window.addEventListener('hashchange', () => { if (/^#s=/.test(location.hash)) load(); });
 
   /* Inquiry: posts to the existing plantworks.ai contact form (Netlify), which forwards to Trevor. */
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -224,5 +229,6 @@
     $('send').disabled = false; $('send').textContent = 'Send to Plantworks';
   };
 
+  let kept = null; try { kept = sessionStorage.getItem('zlc'); } catch (e) { /* storage blocked */ }
   build(); buildQuick(); setMode('quick'); load();
 })();
