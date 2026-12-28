@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <title>The Hidden Factory: Zero Loss Analysis white paper | Plantworks</title>
 <meta name="description" content="Free white paper for continuous improvement teams: why plants hide capacity behind accepted limits, and how Variance Tree Analysis finds it.">
 <link rel="canonical" href="https://plantworks.ai/white-paper/">
@@ -14,50 +14,6 @@
 <meta property="og:image" content="https://plantworks.ai/og-plantworks.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/plantworks-favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,1,300;9..144,1,400&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root { --bg:#0e0f11; --bg-card:#181a1e; --ink:#f0ece2; --ink-soft:#b8b3a6; --ink-muted:#6e6a60; --rule:#26282d; --accent:#8aa4c0; --accent-warm:#d4a574; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); color:var(--ink); font-family:'Inter Tight',-apple-system,sans-serif; font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased; min-height:100vh; display:flex; flex-direction:column; }
-  .container { max-width:1100px; width:100%; margin:0 auto; padding:0 max(24px, env(safe-area-inset-left)); }
-  nav { display:flex; align-items:center; justify-content:space-between; padding:28px 0; border-bottom:1px solid var(--rule); }
-  .logo-lockup { display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; }
-  .logo { font-family:'Fraunces',serif; font-size:22px; font-weight:400; letter-spacing:-0.01em; }
-  .logo span { color:var(--accent-warm); }
-  main { flex:1; padding:72px 0 96px; }
-  .grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:start; }
-  @media (max-width:860px) { .grid { grid-template-columns:1fr; gap:40px; } main { padding:48px 0 64px; } }
-  .eyebrow { font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-warm); margin-bottom:20px; }
-  h1 { font-family:'Fraunces',serif; font-weight:300; font-size:clamp(36px,5vw,56px); line-height:1.08; letter-spacing:-0.02em; text-wrap:balance; margin-bottom:24px; }
-  h1 em { font-style:italic; color:var(--accent-warm); }
-  .lead { color:var(--ink-soft); font-size:19px; max-width:34em; margin-bottom:28px; }
-  ul.inside { list-style:none; border-top:1px solid var(--rule); max-width:34em; }
-  ul.inside li { padding:14px 0; border-bottom:1px solid var(--rule); color:var(--ink-soft); font-size:16px; }
-  ul.inside li strong { color:var(--ink); font-weight:500; }
-  .byline { margin-top:28px; color:var(--ink-muted); font-size:14px; }
-  .card { background:var(--bg-card); border:1px solid var(--rule); padding:36px; }
-  .card h2 { font-family:'Fraunces',serif; font-weight:400; font-size:26px; margin-bottom:6px; }
-  .card p.sub { color:var(--ink-muted); font-size:14px; margin-bottom:24px; }
-  .field { margin-bottom:18px; }
-  .field label { display:block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:8px; }
-  .field input { width:100%; background:var(--bg); border:1px solid var(--rule); color:var(--ink); font:inherit; font-size:16px; padding:13px 14px; border-radius:0; }
-  .field input:focus { outline:none; border-color:var(--accent); }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; width:100%; background:var(--accent-warm); color:#1a1408; border:0; font:600 16px 'Inter Tight',sans-serif; padding:16px 24px; cursor:pointer; text-decoration:none; transition:background .2s; }
-  .btn:hover { background:#e0b387; }
-  .fine { margin-top:16px; color:var(--ink-muted); font-size:13px; }
-  .fine a { color:var(--ink-soft); }
-  .hp { position:absolute; left:-9999px; }
-  .links { display:flex; gap:16px; flex-wrap:wrap; margin-top:24px; }
-  .links a { color:var(--accent); }
-  footer { border-top:1px solid var(--rule); padding:32px 0; color:var(--ink-muted); font-size:14px; }
-  footer .row { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-  footer a { color:var(--ink-muted); text-decoration:none; }
-  footer .footer-links { display:flex; flex-wrap:wrap; gap:8px 16px; justify-content:flex-end; }
-  @media (max-width:760px){ footer .footer-links { justify-content:flex-start; } }
-  footer a:hover { color:var(--ink-soft); }
-</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -84,58 +40,37 @@
  "isAccessibleForFree": true
 }
 </script>
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="container">
-  <nav>
-    <a href="/" class="logo-lockup">
-      <svg width="32" height="32" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="2" y="2" width="40" height="40" stroke="currentColor" stroke-width="1.2" fill="none"/><text x="22" y="29.5" text-anchor="middle" font-family="Fraunces, serif" font-size="19" font-weight="500" fill="currentColor" letter-spacing="-0.5">PW</text></svg>
-      <span class="logo">Plant<span>works</span></span>
-    </a>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+<div class="foam">
+<header class="head"><div class="wrap">
+  <a class="brand" href="/"><b aria-hidden="true">PW</b>Plantworks</a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><a href="/#approach">Method</a><a href="/training/">Training</a><a href="/herbie/">The book</a><a href="/zero-loss-calculator/">Calculator</a><a class="cta" href="/#cta">Get in touch</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap paper"><div><h1 class="mid">The Hidden Factory: what your plant could run, and what it does</h1><p class="lead">Most plants measure themselves against a standard someone set years ago. This paper explains why that standard can hide capacity you’ve already paid for, and how a structured method finds it.</p>
+<ul class="rows"><li><b>How limits get locked in</b>By standards, costing, OEE and budgets.</li><li><b>A real case</b>A brewery’s “physical limit” on the filler turned out to be an undersized fill tube. Resizing it raised output by 20%.</li><li><b>Variance Tree Analysis</b>A step-by-step method that replaces brainstorming with systematic elimination.</li><li><b>Training for your team</b>How continuous improvement teams learn to run the method themselves.</li></ul>
+<p class="fine" style="margin-top:1.5rem;color:var(--ink)">17 pages. By Trevor Cusworth, founder of Plantworks, with 47 years in process manufacturing.</p></div>
+<form class="form" name="white-paper-download" method="POST" action="/white-paper/thank-you/" data-netlify="true" netlify-honeypot="bot-field"><h2 style="font-size:2.25rem">Get the paper by email</h2>
+<input type="hidden" name="form-name" value="white-paper-download"><input type="hidden" name="source" value="white-paper"><p class="pot" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<label>Name<input type="text" name="name" required autocomplete="name"></label><label>Work email<input type="email" name="email" required autocomplete="email"></label><label>Company<input type="text" name="company" required autocomplete="organization"></label><label>Role (optional)<input type="text" name="role" autocomplete="organization-title"></label>
+<button class="btn" type="submit">Email me the white paper</button><p class="fine">I’ll use your details to send you relevant Plantworks updates and to follow up about the white paper. See the <a href="/privacy.html">privacy policy</a>.</p></form></div>
+</main>
 </div>
-<main><div class="container">
-<div class="grid">
-  <section>
-    <p class="eyebrow">White paper · 17 pages</p>
-    <h1>The Hidden Factory: <em>what your plant could run</em> versus what it does</h1>
-    <p class="lead">Most plants measure themselves against a standard that someone set years ago. This paper explains why that standard can hide capacity you have already paid for, and how a structured method finds it.</p>
-    <ul class="inside">
-      <li><strong>The hidden factory.</strong> How accepted limits get locked in by standards, costing, OEE and budgets.</li>
-      <li><strong>A real case.</strong> A brewery's "physical limit" on the filler turned out to be an undersized fill tube. Resizing it raised output by 20%.</li>
-      <li><strong>Variance Tree Analysis.</strong> A scientific, step-by-step method that replaces brainstorming with systematic elimination.</li>
-      <li><strong>Training for your team.</strong> How continuous improvement teams learn to run the method themselves.</li>
-    </ul>
-    <p class="byline">By Trevor Cusworth, founder of Plantworks. 47 years in process manufacturing.</p>
-  </section>
-  <aside class="card">
-    <h2>Get the white paper</h2>
-    <p class="sub">Enter your details and I will email you the PDF.</p>
-    <form name="white-paper-download" method="POST" action="/white-paper/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="white-paper-download">
-      <input type="hidden" name="source" value="white-paper">
-      <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-      <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required autocomplete="name"></div>
-      <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-      <div class="field"><label for="company">Company</label><input id="company" name="company" type="text" required autocomplete="organization"></div>
-      <div class="field"><label for="role">Role</label><input id="role" name="role" type="text" autocomplete="organization-title"></div>
-      <button class="btn" type="submit">Email me the white paper</button>
-      <p class="fine">I'll use your details to send you relevant Plantworks updates and to follow up about the white paper. See the <a href="/privacy.html">privacy policy</a>.</p>
-    </form>
-  </aside>
-</div>
-</div></main>
-<footer><div class="container"><div class="row"><span>© 2026 Plantworks · plantworks.ai</span><span class="footer-links">
-      <a href="/">Home</a>
-      <a href="/#approach">Method</a>
-      <a href="/training/">Training</a>
-      <a href="/herbie/">The book</a>
-      <a href="/herbie/guide/">Practical guide</a>
-      <a href="/zero-loss-calculator/">Zero Loss Calculator</a>
-      <a href="/white-paper/">Hidden Factory paper</a>
-      <a href="/attribution-layer/">Attribution layer paper</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/terms.html">Terms</a>
-    </span></div></div></footer>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><a class="brand" href="/"><b aria-hidden="true">PW</b>Plantworks</a><p>Zero Loss Analysis for discrete manufacturing. Boulder, Colorado.</p><p><a href="mailto:trevor@plantworks.ai">trevor@plantworks.ai</a></p></div>
+    <div><h2>Work with us</h2><ul><li><a href="/#approach">Method</a></li><li><a href="/#engage">Ways to engage</a></li><li><a href="/training/">Training</a></li><li><a href="/#cta">Get in touch</a></li></ul></div>
+    <div><h2>Try it</h2><ul><li><a href="/zero-loss-calculator/">Zero Loss Calculator</a></li><li><a href="/training/#check">Two-minute check</a></li><li><a href="/herbie/guide/">Practical guide</a></li></ul></div>
+    <div><h2>Read</h2><ul><li><a href="/herbie/">The book</a></li><li><a href="/white-paper/">Hidden Factory paper</a></li><li><a href="/attribution-layer/">Attribution layer paper</a></li></ul></div>
+  </div>
+  <p class="legal">© 2026 Plantworks. <a href="/privacy.html">Privacy</a> &nbsp; <a href="/terms.html">Terms</a></p>
+</div></footer>
+<script defer src="/assets/site.js"></script>
 </body>
 </html>
