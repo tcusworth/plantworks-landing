@@ -112,7 +112,7 @@
   }
   let last = 0, vis = false, sec = 0;
   function tick(t) {
-    if (!vis) return; const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    if (!vis) return; const dt = Math.max(0, Math.min(0.05, (t - last) / 1000)); last = t;
     if (on && !still) { step(dt); cartons(); }
     const goal = on ? ship() : 0; out += (goal - out) * (1 - Math.exp(-dt * 3)); if (Math.abs(goal - out) < 0.5) out = goal; total += out / 60 * dt; set('kout', Math.round(out)); set('ktot', Math.floor(total).toLocaleString('en-US'));
     sec += dt; if (sec >= 1) { sec = 0; hist.push(out); hist.shift(); chart(); }
